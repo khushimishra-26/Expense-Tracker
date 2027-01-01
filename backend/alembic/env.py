@@ -17,7 +17,7 @@ if config.config_file_name is not None:
 
 target_metadata = Base.metadata
 
-DATABASE_URL = os.getenv("DATABASE_URL")
+DATABASE_URL = os.getenv("DATABASE_URL_UNPOOLED")
 
 if not DATABASE_URL:
     raise RuntimeError("DATABASE_URL not found in environment")
