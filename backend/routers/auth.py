@@ -2,7 +2,7 @@ import os
 import hashlib
 from datetime import datetime, timezone
 from typing import Optional
-from sqlalchemy.orm import Session
+from requests import Session
 from fastapi import Depends, APIRouter, HTTPException, Response, Cookie
 from fastapi.security import OAuth2PasswordRequestForm
 import auth, crud, database, models
