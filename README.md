@@ -6,7 +6,7 @@ Budgeteer is a personal expense tracking and budget management application desig
 
 From everyday expenses to monthly financial goals, Budgeteer makes managing money simple, intuitive, and insightful.
 
-**[🌐 Live Demo](https://expense-tracker-frontend-five-psi.vercel.app/login)** 
+**[🌐 Live Demo](https://expense-tracker-frontend-five-psi.vercel.app)** 
 
 ---
 
