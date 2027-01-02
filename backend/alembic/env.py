@@ -20,6 +20,7 @@ target_metadata = Base.metadata
 DATABASE_URL = os.getenv("DATABASE_URL_UNPOOLED")
 
 config.set_main_option(
+    "sqlalchemy.url",
     DATABASE_URL.replace("%", "%%")
 )
 

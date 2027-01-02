@@ -42,7 +42,10 @@ export function refreshSession() {
         accessToken = data.access_token;
         return data;
       })
-      .catch(() => null)
+      .catch((error) => {
+        console.error("Refresh session failed:", error);
+        return null;
+      })
       .finally(() => {
         refreshing = null;
       });

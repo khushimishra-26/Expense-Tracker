@@ -35,3 +35,4 @@ dist-ssr
 *.sw?
 backend/pyproject.toml
 *.gitignore
+*.dockerignore
