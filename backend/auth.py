@@ -4,6 +4,7 @@ from datetime import datetime, timedelta, timezone
 from fastapi.security import OAuth2PasswordBearer, OAuth2PasswordRequestForm
 from fastapi import Depends, HTTPException
 from jose import jwt, JWTError
+from requests import Session
 import models, database
 import secrets
 import hashlib
@@ -45,7 +46,7 @@ def create_access_token(data: dict):
 
 REFRESH_TOKEN_EXPIRE_DAYS = 7
 
-def create_refresh_token(user_id: int, db: database.Session) -> str:
+def create_refresh_token(user_id: int, db: Session) -> str:
     raw_token = secrets.token_urlsafe(32)
     token_hash = hashlib.sha256(raw_token.encode()).hexdigest()
 
@@ -65,7 +66,7 @@ oauth2_scheme = OAuth2PasswordBearer(
 
 def get_current_user(
     token: str = Depends(oauth2_scheme),
-    db: database.Session = Depends(database.get_db)
+    db: Session = Depends(database.get_db)
 ):
     try:
         payload = jwt.decode(
