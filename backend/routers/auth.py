@@ -22,7 +22,7 @@ def set_refresh_cookie(response: Response, token: str):
         value=token,
         httponly=True,
         secure=COOKIE_SECURE,
-        samesite="strict",
+        samesite="none",
         max_age=auth.REFRESH_TOKEN_EXPIRE_DAYS * 24 * 60 * 60,
         path="/auth",
     )
