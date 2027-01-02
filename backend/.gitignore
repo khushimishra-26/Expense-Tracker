@@ -1,0 +1,24 @@
+<<<<<<< HEAD
+.neon
+=======
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+routers/__pycache__/
+alembic/versions/__pycache__/
+
+# Environment
+*.env
+.env.*
+!.env.example
+
+# Database
+*.db
+*.sqlite3
+
+# Frontend
+>>>>>>> ed7c24a87bf7e673041c7b9c08e67086f0c3981b
+node_modules/
+.env.local

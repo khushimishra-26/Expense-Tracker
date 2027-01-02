@@ -7,7 +7,6 @@ app/__pycache__/
 alembic/env.py
 .DS_Store
 app/routers/__pycache__/
-package-lock.json
 
 # Logs
 logs
@@ -34,5 +33,3 @@ dist-ssr
 *.sln
 *.sw?
 backend/pyproject.toml
-*.gitignore
-*.dockerignore

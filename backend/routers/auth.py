@@ -22,7 +22,7 @@ def set_refresh_cookie(response: Response, token: str):
         value=token,
         httponly=True,
         secure=COOKIE_SECURE,
-        samesite="none",
+        samesite="none" if COOKIE_SECURE else "lax",
         max_age=auth.REFRESH_TOKEN_EXPIRE_DAYS * 24 * 60 * 60,
         path="/auth",
     )
@@ -96,5 +96,6 @@ def logout(
         if db_token:
             db_token.revoked = True
             db.commit()
-    response.delete_cookie(REFRESH_COOKIE, path="/auth")
+    response.delete_cookie(REFRESH_COOKIE, path="/auth", secure=COOKIE_SECURE,
+                       httponly=True, samesite="none" if COOKIE_SECURE else "lax")
     return {"detail": "Logged out"}

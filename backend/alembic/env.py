@@ -2,13 +2,13 @@ import os
 from logging.config import fileConfig
 
 from dotenv import load_dotenv
+load_dotenv()
+
 from sqlalchemy import create_engine, pool
 from alembic import context
 
 from database import Base
 import models
-
-load_dotenv()
 
 config = context.config
 

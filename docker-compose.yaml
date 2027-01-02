@@ -21,6 +21,7 @@ services:
       context: ./backend
 
     environment:
+      SECRET_KEY: ${SECRET_KEY}
       DATABASE_URL: ${DATABASE_URL}
 
     depends_on:
