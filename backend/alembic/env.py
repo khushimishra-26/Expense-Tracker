@@ -17,13 +17,9 @@ if config.config_file_name is not None:
 
 target_metadata = Base.metadata
 
-DATABASE_URL = os.getenv(
-    "DATABASE_URL",
-    "sqlite:///./expenses.db"
-)
+DATABASE_URL = os.getenv("DATABASE_URL_UNPOOLED")
 
 config.set_main_option(
-    "sqlalchemy.url",
     DATABASE_URL.replace("%", "%%")
 )
 

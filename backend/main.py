@@ -20,6 +20,14 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+@app.get('/')
+def home():
+    return {"message": "Expense Tracker API is running"}
+
+@app.get('/health')
+def health_check():
+    return {"status": "healthy"}
+
 app.include_router(auth.router)
 app.include_router(expenses.router)
 app.include_router(users.router)
